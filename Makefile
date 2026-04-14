@@ -1,4 +1,4 @@
-.PHONY: help setup install dev run clean build up down logs restart clean-all
+.PHONY: help setup install dev run run-frontend clean build up down logs restart clean-all
 
 .DEFAULT_GOAL := help
 
@@ -39,6 +39,7 @@ setup: ## Initial setup (create .env, install deps)
 	fi
 	@echo "$(BLUE)Setting up virtual environment...$(NC)"
 	@$(UV) sync
+	@cd frontend && npm install --silent
 	@echo "$(GREEN)✓ Environment ready$(NC)"
 
 install: ## Install dependencies
@@ -51,6 +52,10 @@ install: ## Install dependencies
 # ============================================================================
 
 dev: setup run ## Setup and run (one command to start!)
+
+run-frontend: ## Start the Next.js frontend (http://localhost:3000)
+	@echo "$(BLUE)Starting frontend...$(NC)"
+	@cd frontend && npm run dev
 
 run: ## Start FastAPI server
 	@echo "$(BLUE)Starting FastAPI server...$(NC)"
